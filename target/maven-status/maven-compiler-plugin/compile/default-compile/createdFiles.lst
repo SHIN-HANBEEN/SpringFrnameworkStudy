@@ -1,0 +1,5 @@
+springbook\user\dao\DuplicateUserIdException.class
+springbook\user\dao\UserDao.class
+springbook\user\dao\UserDaoJdbc$1.class
+springbook\user\dao\UserDaoJdbc.class
+springbook\user\domain\User.class

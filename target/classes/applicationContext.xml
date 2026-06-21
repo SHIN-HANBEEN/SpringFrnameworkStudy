@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <!--
+    ====================================================================
+    DataSource 설정 (3장에서 스프링이 관리하는 DataSource로 전환)
+    Apache Commons DBCP2 커넥션 풀을 사용한다.
+
+    ※ 로컬 MySQL 정보에 맞게 아래 값을 수정하세요:
+      - url: 데이터베이스 주소와 스키마명
+      - username: MySQL 사용자 이름
+      - password: MySQL 비밀번호
+    ====================================================================
+  -->
+  <bean id="dataSource"
+        class="org.apache.commons.dbcp2.BasicDataSource"
+        destroy-method="close">
+    <!-- MySQL JDBC 드라이버 클래스명 -->
+    <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+    <!-- 접속 URL: springbook 스키마, UTF-8 인코딩, SSL 비활성화(로컬 개발용) -->
+    <property name="url"
+              value="jdbc:mysql://localhost:3306/springbook?characterEncoding=UTF-8&amp;serverTimezone=Asia/Seoul&amp;useSSL=false&amp;allowPublicKeyRetrieval=true"/>
+    <!-- ↓↓↓ 본인의 MySQL 계정 정보로 변경 ↓↓↓ -->
+    <property name="username" value="root"/>
+    <property name="password" value="skaehddn12!@"/>
+    <!-- 커넥션 풀 기본 설정 -->
+    <property name="initialSize" value="3"/>
+    <property name="maxTotal" value="10"/>
+  </bean>
+
+  <!--
+    ====================================================================
+    UserDao 빈 설정 (1장에서 도입, 3장에서 JdbcTemplate 사용으로 전환)
+    UserDaoJdbc는 dataSource를 주입받아 JdbcTemplate을 생성한다.
+    ====================================================================
+  -->
+  <bean id="userDao" class="springbook.user.dao.UserDaoJdbc">
+    <property name="dataSource" ref="dataSource"/>
+  </bean>
+
+</beans>
