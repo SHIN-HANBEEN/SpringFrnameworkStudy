@@ -41,4 +41,6 @@ public interface UserDao {
    * DB에 저장된 사용자 수를 반환한다.
    */
   int getCount();
+
+  public void update(User user);
 }

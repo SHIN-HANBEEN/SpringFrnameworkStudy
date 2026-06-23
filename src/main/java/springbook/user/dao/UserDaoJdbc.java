@@ -3,6 +3,7 @@ package springbook.user.dao;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import springbook.user.domain.Level;
 import springbook.user.domain.User;
 
 import javax.sql.DataSource;
@@ -36,6 +37,9 @@ public class UserDaoJdbc implements UserDao {
       user.setId(rs.getString("id"));
       user.setName(rs.getString("name"));
       user.setPassword(rs.getString("password"));
+      user.setLevel(Level.valueOf(rs.getInt("level"))); // DB에 저장되어 있는 int 값을 Level enum 값으로 변환
+      user.setLogin(rs.getInt("login"));
+      user.setRecommend(rs.getInt("recommend"));
       return user;
     }
   };
@@ -56,8 +60,10 @@ public class UserDaoJdbc implements UserDao {
   public void add(User user) {
     try {
       jdbcTemplate.update(
-        "insert into users(id, name, password) values(?, ?, ?)",
-        user.getId(), user.getName(), user.getPassword()
+        "insert into users(id, name, password, level, login, recommend) " +
+                "values(?, ?, ?, ?, ?, ?)",
+        user.getId(), user.getName(), user.getPassword(), user.getLevel().intValue(), // Level enum 오브젝트를 DB 저장하기 위해 int 값으로 변환
+              user.getLogin(), user.getRecommend()
       );
     } catch (DuplicateKeyException e) {
       // 스프링 DataAccessException 계층의 DuplicateKeyException을
@@ -105,5 +111,15 @@ public class UserDaoJdbc implements UserDao {
   @Override
   public int getCount() {
     return jdbcTemplate.queryForObject("select count(*) from users", Integer.class);
+  }
+
+  @Override
+  public void update(User user) {
+    this.jdbcTemplate.update(
+            "update users set name = ?, password = ?, level = ?, login = ?, " +
+                    "recommend = ? where id = ? ", user.getName(), user.getPassword(),
+            user.getLevel().intValue(), user.getLogin(), user.getRecommend(),
+            user.getId()
+    );
   }
 }
