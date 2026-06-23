@@ -1,0 +1,27 @@
+# Project-scoped Codex defaults for SpringFrameworkStudy.
+# Loaded only after this repository is trusted.
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+model_reasoning_effort = "medium"
+project_doc_fallback_filenames = ["AGENTS.md"]
+
+[features]
+hooks = true
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+enabled = true
+default_tools_approval_mode = "prompt"
+
+# Enable this when browser automation is needed for a web UI task.
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest"]
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+enabled = false
+default_tools_approval_mode = "prompt"
