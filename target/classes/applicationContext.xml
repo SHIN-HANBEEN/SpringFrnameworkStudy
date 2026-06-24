@@ -42,6 +42,11 @@
     <property name="dataSource" ref="dataSource"/>
   </bean>
 
+  <bean id="userLevelUpgradePolicy"
+        class="springbook.user.service.UserLevelUpgradePolicyNormal">
+    <property name="userDao" ref="userDao"/>
+  </bean>
+
   <!--
     ====================================================================
     UserService 빈 설정
@@ -49,5 +54,6 @@
   -->
   <bean id="userService" class="springbook.user.service.UserService">
     <property name="userDao" ref="userDao" />
+    <property name="userLevelUpgradePolicy" ref="userLevelUpgradePolicy"/>
   </bean>
 </beans>
