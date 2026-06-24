@@ -25,6 +25,16 @@ public class User {
   // 추천 횟수
   int recommend;
 
+  public void upgradeLevel() {
+    Level nextLevel = this.level.nextLevel();
+    if (nextLevel == null) {
+      throw new IllegalStateException(this.level + "은 업그레이드가 불가능합니다");
+    }
+    else {
+      this.level = nextLevel;
+    }
+  }
+
   /**
    * 기본 생성자 - 스프링 빈 또는 RowMapper에서 리플렉션으로 생성할 때 필요
    */
@@ -41,16 +51,6 @@ public class User {
     this.level = level;
     this.login = login;
     this.recommend = recommend;
-  }
-
-  public void upgradeLevel() {
-    Level nextLevel = this.level.nextLevel();
-    if (nextLevel == null) {
-      throw new IllegalStateException(this.level + "은 업그레이드가 불가능합니다");
-    }
-    else {
-      this.level = nextLevel;
-    }
   }
 
   public Level getLevel() {
